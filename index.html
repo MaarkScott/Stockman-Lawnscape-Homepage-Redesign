@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stockman Lawnscape | Premier Landscaper in Pittsburgh, Pennsylvania</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       RESET & BASE
+       ======================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: #2d2d2d;
+      line-height: 1.6;
+      background: #fff;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ========================================
+       HEADER / NAV
+       ======================================== */
+    .top-bar {
+      background: #1a5e1f;
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 8px 0;
+    }
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar a { color: #fff; font-weight: 600; }
+    .top-bar a:hover { color: #a8e6a3; }
+    .top-bar-left { display: flex; gap: 24px; align-items: center; }
+    .top-bar-right { display: flex; gap: 16px; align-items: center; }
+    .top-bar-right .social-icon {
+      width: 20px; height: 20px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    header {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: #1a5e1f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 45px;
+      height: 45px;
+      background: #1a5e1f;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.4rem;
+    }
+    .logo span { color: #3a8f3f; }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    nav ul li a {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #2d2d2d;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color 0.3s;
+      position: relative;
+    }
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #2e7d32;
+      transition: width 0.3s;
+    }
+    nav ul li a:hover { color: #2e7d32; }
+    nav ul li a:hover::after { width: 100%; }
+    .nav-cta {
+      background: #2e7d32;
+      color: #fff !important;
+      padding: 10px 24px;
+      border-radius: 4px;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+      background: #1a5e1f !important;
+      transform: translateY(-1px);
+    }
+
+    /* Mobile nav toggle */
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .mobile-toggle span {
+      width: 28px;
+      height: 3px;
+      background: #2d2d2d;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ========================================
+       HERO SECTION
+       ======================================== */
+    .hero {
+      position: relative;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #0a0a0a;
+    }
+    .hero-video-placeholder {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1a3a1a 0%, #0d1f0d 40%, #1a2e1a 100%);
+      z-index: 1;
+    }
+    .hero-video-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+    }
+    .hero-video-placeholder .deco-1 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background: linear-gradient(to top, rgba(30,70,30,0.3), transparent);
+    }
+    .hero-video-placeholder .play-indicator {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      opacity: 0.6;
+    }
+    .hero-video-placeholder .play-indicator::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-left: 24px solid rgba(255,255,255,0.5);
+      border-top: 14px solid transparent;
+      border-bottom: 14px solid transparent;
+      margin-left: 6px;
+    }
+    .hero-video-note {
+      position: absolute;
+      bottom: 20px;
+      right: 24px;
+      background: rgba(0,0,0,0.5);
+      color: rgba(255,255,255,0.6);
+      font-size: 0.75rem;
+      padding: 6px 14px;
+      border-radius: 4px;
+      z-index: 2;
+      font-style: italic;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      max-width: 750px;
+      padding: 0 24px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(46,125,50,0.85);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 8px 20px;
+      border-radius: 30px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .hero p {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin-bottom: 36px;
+      opacity: 0.92;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 16px 36px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-primary {
+      background: #2e7d32;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #1a5e1f;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(46,125,50,0.35);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.7);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: #fff;
+      transform: translateY(-2px);
+    }
+    .btn-arrow::after {
+      content: '\2192';
+      transition: transform 0.3s;
+    }
+    .btn-arrow:hover::after {
+      transform: translateX(4px);
+    }
+
+    /* ========================================
+       STATS BAR
+       ======================================== */
+    .stats-bar {
+      background: #fff;
+      padding: 48px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-number {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #2e7d32;
+    }
+    .stat-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #777;
+    }
+
+    /* ========================================
+       WELCOME / INTRO SECTION
+       ======================================== */
+    .welcome {
+      padding: 100px 0;
+      background: #fff;
+    }
+    .welcome .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .welcome-form {
+      background: #f7faf7;
+      border-radius: 12px;
+      padding: 36px;
+      border: 1px solid #e0e8e0;
+      order: 2;
+    }
+    .welcome-form h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+    }
+    .welcome-form .wf-subtitle {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 24px;
+    }
+    .welcome-form .form-group {
+      margin-bottom: 16px;
+    }
+    .welcome-form .form-group label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 5px;
+    }
+    .welcome-form .form-group input,
+    .welcome-form .form-group select,
+    .welcome-form .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #d0d8d0;
+      border-radius: 6px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.9rem;
+      color: #2d2d2d;
+      background: #fff;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .welcome-form .form-group input:focus,
+    .welcome-form .form-group select:focus,
+    .welcome-form .form-group textarea:focus {
+      outline: none;
+      border-color: #2e7d32;
+      box-shadow: 0 0 0 3px rgba(46,125,50,0.12);
+    }
+    .welcome-form .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .welcome-form .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .welcome-form .wf-submit {
+      width: 100%;
+      padding: 14px;
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      margin-top: 4px;
+    }
+    .welcome-form .wf-submit:hover {
+      background: #1a5e1f;
+      transform: translateY(-2px);
+    }
+    .welcome-text {
+      order: 1;
+    }
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #2e7d32;
+      margin-bottom: 12px;
+    }
+    .welcome-text h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: #1a1a1a;
+    }
+    .welcome-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 16px;
+    }
+    .welcome-text .btn {
+      margin-top: 16px;
+    }
+
+    /* ========================================
+       TEAM SECTION
+       ======================================== */
+    .team {
+      padding: 100px 0;
+      background: #f7faf7;
+    }
+    .team .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .team-image {
+      background: linear-gradient(135deg, #d7e8d7, #b8d8b8);
+      border-radius: 8px;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .team-image::before {
+      content: '\1F331';
+      font-size: 5rem;
+      opacity: 0.3;
+    }
+    .team-image-label {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-style: italic;
+    }
+    .team-text h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: #1a1a1a;
+    }
+    .team-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 16px;
+    }
+
+    /* ========================================
+       SERVICES / SOLUTIONS
+       ======================================== */
+    .services {
+      padding: 100px 0;
+      background: #f7faf7;
+    }
+    .services-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .services-header h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 16px;
+    }
+    .services-header p {
+      font-size: 1.1rem;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 320px;
+      cursor: pointer;
+    }
+    .service-card-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.6s ease;
+    }
+    .service-card:hover .service-card-bg {
+      transform: scale(1.08);
+    }
+    .service-card:nth-child(1) .service-card-bg { background: linear-gradient(135deg, #2d6a30, #1a4a1d); }
+    .service-card:nth-child(2) .service-card-bg { background: linear-gradient(135deg, #5d4037, #3e2723); }
+    .service-card:nth-child(3) .service-card-bg { background: linear-gradient(135deg, #c67c3b, #8d5524); }
+    .service-card:nth-child(4) .service-card-bg { background: linear-gradient(135deg, #546e7a, #37474f); }
+    .service-card:nth-child(5) .service-card-bg { background: linear-gradient(135deg, #388e3c, #1b5e20); }
+    .service-card:nth-child(6) .service-card-bg { background: linear-gradient(135deg, #558b2f, #33691e); }
+    .service-card:nth-child(7) .service-card-bg { background: linear-gradient(135deg, #43a047, #2e7d32); }
+    .service-card:nth-child(8) .service-card-bg { background: linear-gradient(135deg, #689f38, #4a7c28); }
+
+    .service-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.1) 100%);
+      transition: background 0.4s;
+    }
+    .service-card:hover .service-card-overlay {
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.3) 100%);
+    }
+    .service-card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 28px 24px;
+      z-index: 2;
+    }
+    .service-card-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .service-card:hover .service-card-icon {
+      transform: scale(1.15);
+    }
+    .service-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .service-card-desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.5;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.5s ease, opacity 0.4s ease, margin 0.4s;
+    }
+    .service-card:hover .service-card-desc {
+      max-height: 120px;
+      opacity: 1;
+      margin-bottom: 12px;
+    }
+    .service-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #a8e6a3;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s 0.1s, transform 0.4s 0.1s;
+    }
+    .service-card:hover .service-card-link {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .service-card-link::after {
+      content: '\2192';
+      transition: transform 0.3s;
+    }
+    .service-card-link:hover::after {
+      transform: translateX(4px);
+    }
+
+    /* ========================================
+       HERITAGE / ABOUT
+       ======================================== */
+    .heritage {
+      padding: 100px 0;
+      background: #1a1a1a;
+      color: #fff;
+    }
+    .heritage .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .heritage-text h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .heritage-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 16px;
+    }
+    .heritage-text .btn { margin-top: 16px; }
+    .heritage-image {
+      background: linear-gradient(135deg, #2a3a2a, #1a2a1a);
+      border-radius: 8px;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .heritage-image::before {
+      content: '\1F3E1';
+      font-size: 5rem;
+      opacity: 0.2;
+    }
+    .heritage-image-label {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-style: italic;
+    }
+
+    /* ========================================
+       REVIEWS / TESTIMONIALS
+       ======================================== */
+    .reviews {
+      padding: 100px 0;
+      background: #fff;
+    }
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .reviews-header h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 16px;
+    }
+    .reviews-header p {
+      font-size: 1.1rem;
+      color: #666;
+    }
+
+    /* GBP Widget Style */
+    .gbp-widget {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .gbp-summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 48px;
+      padding: 32px;
+      background: #f9f9f9;
+      border-radius: 12px;
+      border: 1px solid #e8e8e8;
+    }
+    .gbp-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .gbp-logo svg { width: 32px; height: 32px; }
+    .gbp-logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #666;
+    }
+    .gbp-rating {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .gbp-score {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: #1a1a1a;
+    }
+    .gbp-stars { display: flex; gap: 2px; }
+    .star { color: #fbbc04; font-size: 1.4rem; }
+    .gbp-count { font-size: 0.9rem; color: #888; }
+    .gbp-divider { width: 1px; height: 60px; background: #ddd; }
+    .gbp-write-review {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #2e7d32;
+      border: 2px solid #2e7d32;
+      padding: 10px 20px;
+      border-radius: 30px;
+      transition: all 0.3s;
+      cursor: pointer;
+      background: none;
+    }
+    .gbp-write-review:hover {
+      background: #2e7d32;
+      color: #fff;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review-card {
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 12px;
+      padding: 28px;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .review-card:hover {
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      transform: translateY(-4px);
+    }
+    .review-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .review-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #2e7d32;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .review-meta h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+    .review-meta .review-date { font-size: 0.8rem; color: #999; }
+    .review-stars { display: flex; gap: 2px; margin-bottom: 12px; }
+    .review-stars .star { font-size: 1rem; }
+    .review-text { font-size: 0.95rem; line-height: 1.7; color: #555; }
+    .review-google-icon {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 16px;
+      opacity: 0.4;
+    }
+
+    .gbp-note {
+      text-align: center;
+      margin-top: 32px;
+      color: #888;
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+
+    /* ========================================
+       FAQ / ACCORDION
+       ======================================== */
+    .faq {
+      padding: 100px 0;
+      background: #f7faf7;
+    }
+    .faq-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .faq-header h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 16px;
+    }
+    .faq-header p {
+      font-size: 1.1rem;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: #fff;
+      border: 1px solid #e0e8e0;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: box-shadow 0.3s;
+    }
+    .faq-item:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      text-align: left;
+      transition: color 0.3s;
+    }
+    .faq-question:hover { color: #2e7d32; }
+    .faq-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f0f7f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #2e7d32;
+      transition: transform 0.3s, background 0.3s;
+      margin-left: 16px;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+      background: #2e7d32;
+      color: #fff;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 800px;
+    }
+    .faq-answer-inner {
+      padding: 0 28px 24px;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #555;
+    }
+    .faq-answer-inner ul {
+      margin: 12px 0;
+      padding-left: 20px;
+    }
+    .faq-answer-inner ul li {
+      margin-bottom: 6px;
+    }
+
+    /* ========================================
+       CONTACT / FORM
+       ======================================== */
+    .contact {
+      padding: 100px 0;
+      background: #fff;
+    }
+    .contact .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-info h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+    .contact-info > p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 32px;
+    }
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: #f0f7f0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .contact-item-text h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #999;
+      margin-bottom: 2px;
+    }
+    .contact-item-text p {
+      font-size: 1rem;
+      color: #2d2d2d;
+      margin-bottom: 0;
+      font-weight: 600;
+    }
+    .contact-form {
+      background: #f7faf7;
+      border-radius: 12px;
+      padding: 40px;
+      border: 1px solid #e0e8e0;
+    }
+    .contact-form h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+    }
+    .contact-form .form-subtitle {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 24px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #d0d8d0;
+      border-radius: 6px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.95rem;
+      color: #2d2d2d;
+      background: #fff;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #2e7d32;
+      box-shadow: 0 0 0 3px rgba(46,125,50,0.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .form-submit:hover {
+      background: #1a5e1f;
+      transform: translateY(-2px);
+    }
+
+    /* ========================================
+       CTA BANNER
+       ======================================== */
+    .cta-banner {
+      padding: 80px 0;
+      background: linear-gradient(135deg, #2e7d32, #1a5e1f);
+      text-align: center;
+      color: #fff;
+    }
+    .cta-banner h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .cta-banner p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 36px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .cta-banner .btn-secondary { border-color: #fff; }
+    .cta-banner .btn-secondary:hover {
+      background: #fff;
+      color: #1a5e1f;
+    }
+
+    /* ========================================
+       FOOTER
+       ======================================== */
+    footer {
+      background: #111;
+      color: rgba(255,255,255,0.8);
+      padding: 80px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 60px;
+    }
+    .footer-brand .logo {
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .footer-brand .logo span { color: #a8e6a3; }
+    .footer-brand p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 24px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.6);
+      transition: background 0.3s, color 0.3s;
+    }
+    .footer-social a:hover {
+      background: #2e7d32;
+      color: #fff;
+    }
+    .footer-col h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.3s;
+    }
+    .footer-col ul li a:hover { color: #a8e6a3; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+    }
+    .footer-bottom a { color: rgba(255,255,255,0.4); }
+    .footer-bottom a:hover { color: #a8e6a3; }
+
+    /* ========================================
+       MOBILE PHONE STICKY BUTTON
+       ======================================== */
+    .sticky-phone {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 56px;
+      height: 56px;
+      background: #2e7d32;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 20px rgba(46,125,50,0.4);
+      z-index: 999;
+      transition: transform 0.3s, background 0.3s;
+      cursor: pointer;
+    }
+    .sticky-phone:hover {
+      transform: scale(1.1);
+      background: #1a5e1f;
+    }
+
+    /* ========================================
+       RESPONSIVE
+       ======================================== */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    }
+    @media (max-width: 768px) {
+      .mobile-toggle { display: flex; }
+      nav ul { display: none; }
+
+      .hero h1 { font-size: 2.4rem; }
+      .hero { min-height: 70vh; }
+
+      .welcome .container,
+      .team .container,
+      .heritage .container { grid-template-columns: 1fr; gap: 40px; }
+      .welcome-text { order: 1; }
+      .welcome-form { order: 2; }
+      .welcome-form .form-row { grid-template-columns: 1fr; }
+      .team-image, .heritage-image { height: 280px; }
+
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { height: 240px; }
+      .service-card .service-card-desc { max-height: 80px; opacity: 1; margin-bottom: 8px; }
+      .service-card .service-card-link { opacity: 1; transform: translateY(0); }
+
+      .reviews-grid { grid-template-columns: 1fr; }
+
+      .contact .container { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+
+      .sticky-phone { display: flex; }
+
+      .gbp-summary { flex-direction: column; gap: 16px; }
+      .gbp-divider { width: 60px; height: 1px; }
+
+      .cta-banner h2 { font-size: 1.8rem; }
+
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== TOP BAR ====== -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-left">
+        <a href="tel:+14128306720">412-830-6720</a>
+        <span style="opacity:0.5;">|</span>
+        <span>Serving Pittsburgh &amp; Beyond</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="#" class="social-icon" aria-label="Facebook">fb</a>
+        <a href="#" class="social-icon" aria-label="Instagram">ig</a>
+        <a href="#" class="social-icon" aria-label="Google">G</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== HEADER ====== -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">S</div>
+        Stockman <span>Lawnscape</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#">Hardscaping</a></li>
+          <li><a href="#">Landscaping</a></li>
+          <li><a href="#">Maintenance</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-toggle" onclick="document.querySelector('nav ul').classList.toggle('show')">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero">
+    <div class="hero-video-placeholder">
+      <div class="deco-1"></div>
+      <div class="play-indicator"></div>
+    </div>
+    <div class="hero-video-note">[ Client video will be placed here ]</div>
+    <div class="hero-content">
+      <div class="hero-badge">Family Owned &amp; Operated Since 1995</div>
+      <h1>Take Back Your Weekends</h1>
+      <p>Get custom patios, retaining walls, and outdoor living spaces from Team Stockman. Your go-to local landscaper in Pittsburgh, Pennsylvania.</p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn btn-primary btn-arrow">Transform Your Outdoor Space</a>
+        <a href="#contact" class="btn btn-secondary">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== STATS BAR ====== -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">30+</div>
+          <div class="stat-label">Years in Business</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">850+</div>
+          <div class="stat-label">Yearly Landscape Installations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">4.5</div>
+          <div class="stat-label">Star Rating on Google</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">Family</div>
+          <div class="stat-label">Owned &amp; Operated</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== WELCOME / ABOUT ====== -->
+  <section class="welcome" id="about">
+    <div class="container">
+      <div class="welcome-text">
+        <div class="section-label">About Our Landscaping Company</div>
+        <h2>Serving the Pittsburgh Region Since 1995</h2>
+        <p>Not only do our landscapers enhance the beauty and value of each property we work on, but we also build strong relationships with each of our clients along the way.</p>
+        <p>So, when working with our landscaping company in Pittsburgh, know that client service and satisfaction are the top priorities of every job we perform. With that in mind, find out how you can experience this firsthand by contacting us today.</p>
+        <a href="#contact" class="btn btn-primary btn-arrow">Transform Your Outdoor Space</a>
+      </div>
+      <div class="welcome-form">
+        <h3>Message Us</h3>
+        <p class="wf-subtitle">Get in touch below. Start your free quote.</p>
+        <form>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="wfFirstName">First Name *</label>
+              <input type="text" id="wfFirstName" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label for="wfLastName">Last Name *</label>
+              <input type="text" id="wfLastName" placeholder="Smith" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="wfEmail">Email *</label>
+              <input type="email" id="wfEmail" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="wfPhone">Phone *</label>
+              <input type="tel" id="wfPhone" placeholder="(412) 555-0000" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="wfService">Service Interested In</label>
+            <select id="wfService">
+              <option value="">Select a service...</option>
+              <option>Outdoor Living Spaces</option>
+              <option>Paver Patio Design & Installation</option>
+              <option>Leaf Removal</option>
+              <option>Hardscaping</option>
+              <option>Landscaping</option>
+              <option>New Lawn Installation</option>
+              <option>New Plant Installation</option>
+              <option>Spring Yard Cleanup</option>
+              <option>Retaining Walls</option>
+              <option>Concrete Installation</option>
+              <option>Design & Build</option>
+              <option>Artificial Turf Installation</option>
+              <option>Mulch Installation</option>
+              <option>Pruning</option>
+              <option>Lawn Fertilization</option>
+              <option>Weekly Lawn Mowing</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="wfMessage">Tell Us About Your Project</label>
+            <textarea id="wfMessage" placeholder="Describe your project, timeline, and any specific requests..."></textarea>
+          </div>
+          <button type="submit" class="wf-submit">Get Your Free Quote →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TEAM SECTION ====== -->
+  <section class="team">
+    <div class="container">
+      <div class="team-text">
+        <div class="section-label">Our Team</div>
+        <h2>Get to Know Our Local Landscaping Professionals</h2>
+        <p>Our outstanding service wouldn't be what it is without our team! With our years of experience in the landscaping industry and passion for serving the Pittsburgh community, we're ready to assist you with your next residential or commercial project.</p>
+        <p>Our team handles your hardscaping from start to finish, delivering durable, professional results that keep your outdoor space looking its best year after year.</p>
+        <a href="#" class="btn btn-primary btn-arrow" style="margin-top:16px;">Learn More About Us</a>
+      </div>
+      <div class="team-image">
+        <span class="team-image-label">[ Team photo placeholder ]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SERVICES ====== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-header">
+        <div class="section-label">Our Solutions</div>
+        <h2>Our Pittsburgh Landscaping Services</h2>
+        <p>Professional outdoor solutions tailored to your property's unique needs — from design to installation and maintenance.</p>
+      </div>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-card-bg"></div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <span class="service-card-icon">🏡</span>
+            <h3>Outdoor Living</h3>
+            <p class="service-card-desc">Custom outdoor living spaces designed to extend your home's comfort and beauty to the great outdoors.</p>
+            <a href="#" class="service-card-link">Learn More</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-bg"></div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <span class="service-card-icon">🧱</span>
+            <h3>Paver Patios</h3>
+            <p class="service-card-desc">Beautiful, durable paver patio design and installation that adds value and functional living space to your property.</p>
+            <a href="#" class="service-card-link">Learn More</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-bg"></div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <span class="service-card-icon">🍂</span>
+            <h3>Leaf Cleanup</h3>
+            <p class="service-card-desc">Thorough fall leaf removal to keep your property clean, healthy, and ready for winter.</p>
+            <a href="#" class="service-card-link">Learn More</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-bg"></div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <span class="service-card-icon">⛏️</span>
+            <h3>Hardscaping</h3>
+            <p class="service-card-desc">Retaining walls, walkways, outdoor kitchens, firepits, and stone features that add structure and elegance to any landscape.</p>
+            <a href="#" class="service-card-link">Learn More</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-bg"></div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <span class="service-card-icon">🌳</span>
+            <h3>Landscaping</h3>
+            <p class="service-card-desc">Full-service landscape design, enhancement, and installation to bring your outdoor vision to life.</p>
+            <a href="#" class="service-card-link">Learn More</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-bg"></div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <span class="service-card-icon">🌱</span>
+            <h3>New Lawn Installation</h3>
+            <p class="service-card-desc">Expert sod and seed lawn installations for a lush, green lawn that enhances your property's curb appeal.</p>
+            <a href="#" class="service-card-link">Learn More</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-bg"></div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <span class="service-card-icon">🌺</span>
+            <h3>New Plant Installation</h3>
+            <p class="service-card-desc">Professional planting services featuring native and ornamental varieties suited to Pittsburgh's climate.</p>
+            <a href="#" class="service-card-link">Learn More</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card-bg"></div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <span class="service-card-icon">🌤️</span>
+            <h3>Spring Yard Cleanup</h3>
+            <p class="service-card-desc">Comprehensive spring cleanup to refresh your landscape after winter — pruning, debris removal, and bed prep.</p>
+            <a href="#" class="service-card-link">Learn More</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== HERITAGE / COMPANY STORY ====== -->
+  <section class="heritage" id="story">
+    <div class="container">
+      <div class="heritage-text">
+        <div class="section-label" style="color: #a8e6a3;">Our Story</div>
+        <h2>Learn More About Stockman Lawnscape</h2>
+        <p>Dave Stockman started Stockman Lawnscape in 1995 after many years working in the steel mill. From the beginning, the focus was on Client Service and Satisfaction.</p>
+        <p>After graduating from Penn State University, Sam and Nathan Stockman returned to grow the family business. Client Service was increased even more by adding Sales and Client Specialists for increased attention to detail. Growth started quickly and has not slowed down since.</p>
+        <a href="#" class="btn btn-primary btn-arrow" style="margin-top:8px;">Learn More</a>
+      </div>
+      <div class="heritage-image">
+        <span class="heritage-image-label">[ Company/founder photo placeholder ]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== REVIEWS (GBP WIDGET STYLE) ====== -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="reviews-header">
+        <div class="section-label">Customer Reviews</div>
+        <h2>Hear What Our Clients Are Saying</h2>
+      </div>
+
+      <div class="gbp-widget">
+        <!-- GBP Summary Bar -->
+        <div class="gbp-summary">
+          <div class="gbp-logo">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            <span class="gbp-logo-text">Google Reviews</span>
+          </div>
+          <div class="gbp-divider"></div>
+          <div class="gbp-rating">
+            <span class="gbp-score">4.5</span>
+            <div>
+              <div class="gbp-stars">
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star" style="color:#ddd;">★</span>
+              </div>
+              <div class="gbp-count">Google Rating</div>
+            </div>
+          </div>
+          <div class="gbp-divider"></div>
+          <button class="gbp-write-review">Write a Review</button>
+        </div>
+
+        <!-- Actual Client Review Cards -->
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="review-card-header">
+              <div class="review-avatar">MH</div>
+              <div class="review-meta">
+                <h4>Mike H.</h4>
+                <span class="review-date">Google Review</span>
+              </div>
+            </div>
+            <div class="review-stars">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <p class="review-text">"I love Stockman! We've done two projects with them. They redid our retaining wall this spring and redid our flagstone walkway this summer. Working with Tyler has been great and he is thorough. Thanks for all that you do!"</p>
+            <div class="review-google-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-header">
+              <div class="review-avatar" style="background:#5d4037;">SS</div>
+              <div class="review-meta">
+                <h4>Shaina S.</h4>
+                <span class="review-date">Google Review</span>
+              </div>
+            </div>
+            <div class="review-stars">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <p class="review-text">"We had a wonderful experience with Stockman. Tyler and the entire team were incredibly communicative and kept us updated on every stage of the work. Highly recommend!"</p>
+            <div class="review-google-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-header">
+              <div class="review-avatar" style="background:#1565c0;">JM</div>
+              <div class="review-meta">
+                <h4>Jennifer M.</h4>
+                <span class="review-date">Google Review</span>
+              </div>
+            </div>
+            <div class="review-stars">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <p class="review-text">"Great experience start to finish. Responsiveness, prompt interactions, seamless scheduling of an estimate and the work were all appreciated. We used Stockman for a sod installation and the yard looks great! The two-man crew were efficient, neat, friendly, and professional. I will call Stockman the next time I am in the market!"</p>
+            <div class="review-google-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            </div>
+          </div>
+        </div>
+        <p class="gbp-note">[ This section will be replaced with an embedded Google Business Profile review widget pulling live reviews from Stockman Lawnscape's GBP listing ]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FAQ ACCORDION ====== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="faq-header">
+        <div class="section-label">Common Questions</div>
+        <h2>Our Expert Landscapers Answer Your FAQs</h2>
+      </div>
+      <div class="faq-list">
+
+        <!-- FAQ 1 — OPEN BY DEFAULT -->
+        <div class="faq-item active">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            What are your hours of operation?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Monday – 7:30 a.m. – 5 p.m.<br>
+              Tuesday – 7:30 a.m. – 5 p.m.<br>
+              Wednesday – 7:30 a.m. – 5 p.m.<br>
+              Thursday – 7:30 a.m. – 5 p.m.<br>
+              Friday – 7:30 a.m. – 5 p.m.<br>
+              Saturday – Closed<br>
+              Sunday – Closed
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            What services do your landscaping professionals offer?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Whether you've been searching for residential or commercial services, know that our landscapers can deliver a vast array of solutions to satisfy your needs. So, along with the offerings listed above, this includes just some of the following landscaping services in Pittsburgh:
+              <ul>
+                <li>Landscape enhancement</li>
+                <li>Plant healthcare</li>
+                <li>Erosion control</li>
+                <li>Snow removal</li>
+                <li>Hardscaping</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Can you tell me more about your hardscaping services?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Absolutely! As industry experts are aware, hardscaping involves the use of nonliving materials that amplify and aid in the design of a landscape. Hardscaping projects can incorporate such elements as outdoor patios, pavers, retaining walls, outdoor kitchens, firepits, and more.<br><br>
+              As your Pittsburgh landscaping company, Stockman Lawnscape can provide you with a complete hardscape approach guaranteed to elevate your living space, along with numerous other benefits. Contact us for more information!
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Beyond Pittsburgh, what other areas do you serve?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Stockman Lawnscape is here to provide local landscaping services throughout Pittsburgh and the surrounding areas, which include the following: Irwin, Mt. Lebanon, Ross Township, Coraopolis, Wexford, Murrysville, Plum, Fox Chapel, Gibsonia, Mars, Cranberry, Upper St. Clair, Peters Township, Hampton Township, and more!
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            When is the best time of year to start a landscaping project?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              We typically find that spring is the most popular time of year to start a landscaping project since the season presents optimal weather conditions for planting. Plus, during this time, there is a large availability of both supplies and qualified landscapers, making for swift turnaround times on projects.<br><br>
+              Though many individuals wait until spring to request landscaping services in Pittsburgh, fall is also considered an ideal time of year to start a project. With vacations wrapped up and children going back to school, many families and business owners find the fall perfect for pursuing residential and commercial projects they didn't have time for before.<br><br>
+              Additionally, people tend to choose fall because:
+              <ul>
+                <li>The temperatures are milder than summer, yet the ground still retains some warmth, making it easier for plants to hold onto water and establish roots</li>
+                <li>After the busy spring and summer seasons, it's easier to schedule landscaping services since there is less demand</li>
+                <li>You'll ensure that your property is properly cleaned up and presentable before the cold weather and first snowfall arrives</li>
+                <li>Pruning branches during this season facilitates healthy growth in the spring, allowing you to enjoy the landscape the entirety of the following year</li>
+              </ul>
+              It's important to note that no matter the time of year, our Pittsburgh landscaping company is ready to use our expertise to beautify your property. For more information on how our landscapers can best accommodate your project, feel free to reach out to us directly.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How long does a landscaping project usually take?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              The duration of a landscaping project can depend on a variety of factors, such as the size and complexity of the project itself. On average, though, it can take anywhere from a couple of hours to several weeks to complete.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT FORM ====== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-info">
+        <div class="section-label">Get In Touch</div>
+        <h2>Contact Our Landscaping Professionals Today</h2>
+        <p>Ready for our Pittsburgh landscapers to get to work on your next project? If so, please contact our team to receive your free quote. We look forward to speaking with you!</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-item-text">
+              <h4>Call Us</h4>
+              <p>(412) 830-6720</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-item-text">
+              <h4>Office Location</h4>
+              <p>4540 New Texas Rd<br>Pittsburgh, PA 15239</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div class="contact-item-text">
+              <h4>Open Hours</h4>
+              <p>M-F: 7:30am – 5:00pm<br>SAT-SUN: Closed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Message Us</h3>
+        <p class="form-subtitle">Get in touch below. Start your free quote.</p>
+        <form>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" placeholder="Smith" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone *</label>
+              <input type="tel" id="phone" placeholder="(412) 555-0000" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="service">Service Interested In</label>
+            <select id="service">
+              <option value="">Select a service...</option>
+              <option>Outdoor Living Spaces</option>
+              <option>Paver Patio Design & Installation</option>
+              <option>Leaf Removal</option>
+              <option>Hardscaping</option>
+              <option>Landscaping</option>
+              <option>New Lawn Installation</option>
+              <option>New Plant Installation</option>
+              <option>Spring Yard Cleanup</option>
+              <option>Retaining Walls</option>
+              <option>Concrete Installation</option>
+              <option>Design & Build</option>
+              <option>Artificial Turf Installation</option>
+              <option>Mulch Installation</option>
+              <option>Pruning</option>
+              <option>Lawn Fertilization</option>
+              <option>Weekly Lawn Mowing</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell Us About Your Project</label>
+            <textarea id="message" placeholder="Describe your project, timeline, and any specific requests..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Get Your Free Quote →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CTA BANNER ====== -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Take Back Your Weekends</h2>
+      <p>Let Stockman Lawnscape handle your hardscaping and landscaping from start to finish. Pittsburgh's trusted landscaping partner since 1995.</p>
+      <div class="cta-buttons">
+        <a href="#contact" class="btn btn-secondary btn-arrow">Transform Your Outdoor Space</a>
+        <a href="tel:+14128306720" class="btn btn-primary" style="background:rgba(255,255,255,0.15); border:2px solid rgba(255,255,255,0.5);">Call (412) 830-6720</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon">S</div>
+            Stockman <span>Lawnscape</span>
+          </div>
+          <p>Your premier landscaper in Pittsburgh, Pennsylvania. Serving Pittsburgh and beyond with professional landscaping solutions since 1995. Family owned &amp; operated.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">fb</a>
+            <a href="#" aria-label="Instagram">ig</a>
+            <a href="#" aria-label="Google">G</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Hardscaping</h4>
+          <ul>
+            <li><a href="#">Concrete Installation</a></li>
+            <li><a href="#">Design &amp; Build</a></li>
+            <li><a href="#">Paver Patio Design</a></li>
+            <li><a href="#">Retaining Walls</a></li>
+            <li><a href="#">Outdoor Living Spaces</a></li>
+            <li><a href="#">Artificial Turf</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Landscaping</h4>
+          <ul>
+            <li><a href="#">New Lawn Installation</a></li>
+            <li><a href="#">New Plant Installation</a></li>
+            <li><a href="#">Mulch Installation</a></li>
+            <li><a href="#">Spring Yard Cleanup</a></li>
+            <li><a href="#">Pruning</a></li>
+            <li><a href="#">Leaf Removal</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+14128306720">(412) 830-6720</a></li>
+            <li><a href="#">4540 New Texas Rd</a></li>
+            <li><a href="#">Pittsburgh, PA 15239</a></li>
+            <li><a href="#contact">Free Quote</a></li>
+            <li style="margin-top:16px;"><a href="#">M-F: 7:30am – 5pm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Stockman Lawnscape. All Rights Reserved.</span>
+        <span><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms of Service</a> &nbsp;|&nbsp; <a href="#">Sitemap</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====== STICKY MOBILE PHONE ====== -->
+  <a href="tel:+14128306720" class="sticky-phone" aria-label="Call us">
+    📞
+  </a>
+
+  <!-- ====== SCRIPTS ====== -->
+  <script>
+    // FAQ Accordion
+    function toggleFaq(button) {
+      const item = button.parentElement;
+      const isActive = item.classList.contains('active');
+
+      // Close all
+      document.querySelectorAll('.faq-item').forEach(el => {
+        el.classList.remove('active');
+      });
+
+      // Toggle clicked
+      if (!isActive) {
+        item.classList.add('active');
+      }
+    }
+
+    // Smooth reveal on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.service-card, .review-card, .faq-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+
+    // Ensure first FAQ item is visible immediately
+    const firstFaq = document.querySelector('.faq-item.active');
+    if (firstFaq) {
+      firstFaq.style.opacity = '1';
+      firstFaq.style.transform = 'translateY(0)';
+    }
+  </script>
+
+</body>
+</html>
